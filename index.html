@@ -502,6 +502,40 @@ document.getElementById('suggest').addEventListener('click',()=>{
   addMsg('Хочу забронировать ти-тайм');
 });
 chatBody.scrollTop=chatBody.scrollHeight;
+ // Свайп-навигация
+let touchStartX = 0;
+let touchEndX = 0;
+const minSwipe = 50;
+
+document.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, {passive: true});
+
+document.addEventListener('touchend', e => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+}, {passive: true});
+
+function handleSwipe() {
+  const diff = touchEndX - touchStartX;
+  const cur = app.querySelector('.screen.active');
+  if (!cur) return;
+  
+  // Свайп вправо (назад)
+  if (diff > minSwipe) {
+    const prev = history.pop() || 's-home';
+    if (cur.id !== 's-home' && cur.id !== 's-login') {
+      show(prev);
+    }
+  }
+  
+  // Свайп влево (в чат, если на главной)
+  if (diff < -minSwipe) {
+    if (cur.id === 's-home') {
+      nav('s-chat');
+    }
+  }
+}
 </script>
 </body>
 </html>
