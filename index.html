@@ -1,19 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Pine Creek">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="manifest" href="manifest.json">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#1E3230">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pine Creek">
-<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUGluZSBDcmVlayBSZXNvcnQiLCJzaG9ydF9uYW1lIjoiUGluZSBDcmVlayIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZGJkMGJjIiwidGhlbWVfY29sb3IiOiIjMUUzMjMwIn0=">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
 <title>Pine Creek Resort</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -24,12 +19,12 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Ro
 .screen.active{display:flex}
 /* LOGIN */
 .login-screen{justify-content:center;align-items:center;text-align:center;padding:24px;background-image:linear-gradient(rgba(30,50,48,0.85), rgba(30,50,48,0.95)), url('golf-bg.jpg');background-size:cover;background-position:center}
-.login-screen .logo{width:80px;height:80px;margin-bottom:20px;border:3px solid var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary)}
+.login-screen .logo{width:80px;height:80px;margin-bottom:20px;border:3px solid #dbd0bc;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary)}
 .login-screen .logo svg{width:40px;height:40px}
 .login-screen h1{font-size:22px;font-weight:600;color:#fff;margin-bottom:4px}
 .login-screen p{color:#dbd0bc;font-size:13px;margin-bottom:28px}
 .input-wrap{margin-bottom:14px;width:100%;max-width:320px;text-align:left}
-.login-screen .input-wrap label{color:#dbd0bc}
+.input-wrap label{display:block;font-size:12px;color:#dbd0bc;margin-bottom:5px;font-weight:500}
 .input-wrap input,.input-wrap select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:15px;outline:none}
 .input-wrap input:focus{border-color:var(--accent)}
 .btn{width:100%;max-width:320px;padding:14px;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .1s}
@@ -135,7 +130,7 @@ th{background:#e8e3da;font-size:11px;color:var(--text2);font-weight:600;text-tra
     </select>
   </div>
   <button class="btn btn-primary" onclick="doLogin()">Войти</button>
-  <p style="font-size:11px;color:var(--text3);margin-top:16px">Демо: client1 / 123456</p>
+  <p style="font-size:11px;color:#dbd0bc;margin-top:16px">Демо: client1 / 123456</p>
 </div>
 
 <!-- MAIN APP -->
@@ -210,7 +205,7 @@ function showSection(sec){
 function renderClient(c,sec){
   if(sec==='dashboard'){
     const my=bookings.filter(b=>b.client==='Иван Петров');
-    c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Мои бронирования</h2>`+(my.length?my.map(b=>`<div class="book-item"><div class="info"><h4>${tLabel(b.type)}${b.trainer?' — '+b.trainer:''}</h4><p>${fmtDate(b.date)} в ${b.time} · ${b.guests} ${b.type==='training'?'час':'гост'+(b.guests===1?'ь':'ей')}</p>${b.comment?'<p style="margin-top:3px;font-style:italic">'+b.comment+'</p>':''}</div><span class="badge badge-${b.status}">${sLabel(b.status)}</span></div>`).join(''):`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><p>У вас пока нет бронирований</p></div>`);
+    c.innerHTML=`<div style="margin:-16px -16px 16px -16px;border-radius:0 0 12px 12px;overflow:hidden"><img src="golf-bg.jpg" style="width:100%;height:140px;object-fit:cover" alt="Pine Creek"></div><h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Мои бронирования</h2>`+(my.length?my.map(b=>`<div class="book-item"><div class="info"><h4>${tLabel(b.type)}${b.trainer?' — '+b.trainer:''}</h4><p>${fmtDate(b.date)} в ${b.time} · ${b.guests} ${b.type==='training'?'час':'гост'+(b.guests===1?'ь':'ей')}</p>${b.comment?'<p style="margin-top:3px;font-style:italic">'+b.comment+'</p>':''}</div><span class="badge badge-${b.status}">${sLabel(b.status)}</span></div>`).join(''):`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><p>У вас пока нет бронирований</p></div>`);
   }else if(sec==='book'){
     c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Новое бронирование</h2>
     <div class="tabs"><button class="tab-btn ${bookTab==='restaurant'?'active':''}" onclick="setBookTab('restaurant')">Ресторан</button><button class="tab-btn ${bookTab==='simulator'?'active':''}" onclick="setBookTab('simulator')">Симулятор</button><button class="tab-btn ${bookTab==='training'?'active':''}" onclick="setBookTab('training')">Тренировка</button></div>
@@ -235,7 +230,7 @@ function renderClient(c,sec){
 function renderManager(c,sec){
   if(sec==='dashboard'){
     const pending=requests.filter(r=>r.status==='pending');
-    c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Дашборд</h2>
+    c.innerHTML=`<div style="margin:-16px -16px 16px -16px;border-radius:0 0 12px 12px;overflow:hidden"><img src="golf-bg.jpg" style="width:100%;height:140px;object-fit:cover" alt="Pine Creek"></div><h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Дашборд</h2>
     <div class="stat-row"><div class="stat"><div class="stat-num">${pending.length}</div><div class="stat-label">новых заявок</div></div><div class="stat"><div class="stat-num">24</div><div class="stat-label">броней сегодня</div></div><div class="stat"><div class="stat-num">186K</div><div class="stat-label">выручка</div></div></div>
     <h3 style="font-size:15px;font-weight:600;margin:16px 0 10px;color:var(--primary)">Последние заявки</h3>
     ${pending.slice(0,3).map(r=>`<div class="req-item"><div class="head"><h4>${r.client}</h4><span>${r.date}</span></div><p>${r.text}</p><span class="badge badge-pending">${tLabel(r.type)}</span></div>`).join('')}`;
@@ -300,9 +295,6 @@ function sLabel(x){return{pending:'На рассмотрении',confirmed:'П�
 function fmtDate(d){const[a,b,c]=d.split('-');return`${c}.${b}.${a}`;}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2500);}
-</script>
-<script>
-if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').then(function(r){console.log('SW registered',r.scope)}).catch(function(e){console.log('SW failed',e)})}
 </script>
 </body>
 </html>
