@@ -1,32 +1,23 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A2A1F">
 <title>Pine Creek — агент гольф-клуба</title>
- <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pine Creek">
-<script>
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('sw.js').catch(e=>console.log('SW error',e));
-  });
-}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root{
-  --deep:#0A2A1F; --green:#123A2C; --gold:#C6A15B; --gold-dark:#9A7A3E;
-  --app:#F5F2EA; --card:#FFFFFF; --text:#15241D; --secondary:#6B7A72; --border:#E4DFD2;
-  --serif:'Playfair Display',serif; --sans:'Manrope',sans-serif;
-}
+:root{--deep:#0A2A1F;--green:#123A2C;--gold:#C6A15B;--gold-dark:#9A7A3E;--app:#F5F2EA;--card:#FFFFFF;--text:#15241D;--secondary:#6B7A72;--border:#E4DFD2;--serif:'Playfair Display',serif;--sans:'Manrope',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{background:#111;font-family:var(--sans);color:var(--text);display:flex;justify-content:center}
@@ -36,8 +27,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
 .screen::-webkit-scrollbar{display:none}
 .screen.active{display:flex}
 .screen.dark{background:var(--deep);color:#F5F2EA}
-
-/* shared */
 .btn{display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:16px;border-radius:14px;transition:transform .08s}
 .btn:active{transform:scale(.97)}
 .btn-gold{background:var(--gold);color:var(--deep)}
@@ -49,8 +38,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
 .chip.disabled{background:var(--border);border-color:transparent;color:#9AA5A0;text-decoration:line-through;pointer-events:none}
 .section-label{font-size:15px;font-weight:700;margin:0 24px}
 .price-total{font-size:24px;font-weight:700;text-align:right}
-
-/* login */
 #s-login{padding:64px 24px 24px;position:relative}
 #s-login::before,#s-login::after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(198,161,91,.15)}
 #s-login::before{width:260px;height:260px;top:-70px;left:-90px}
@@ -69,8 +56,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
 .sep::before,.sep::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1)}
 .footer-link{text-align:center;font-size:14px;color:rgba(245,242,234,.6);margin-top:28px}
 .footer-link b{color:var(--gold);font-weight:600;cursor:pointer}
-
-/* header hero (home) */
 .hero{position:relative;border-radius:0 0 24px 24px;overflow:hidden;color:#F5F2EA;flex-shrink:0}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,42,31,.7),rgba(10,42,31,.9))}
@@ -83,8 +68,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
 .bell{position:absolute;top:68px;right:20px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#F5F2EA;font-size:16px;cursor:pointer}
 .hero-title{font-family:var(--serif);font-size:24px;font-weight:700;position:relative;margin-top:34px}
 .hero-sub{position:relative;font-size:13px;color:rgba(245,242,234,.7);margin-top:6px}
-
-/* home cards */
 .card{background:var(--card);border-radius:16px;cursor:pointer;transition:transform .08s}
 .card:active{transform:scale(.98)}
 .card-upcoming{margin:-32px 24px 0;padding:16px 20px;position:relative;box-shadow:0 8px 24px rgba(10,42,31,.12)}
@@ -103,8 +86,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
 .service-body p{font-size:12px;line-height:16px;color:var(--secondary);margin:6px 0}
 .service-body .price{font-size:12px;font-weight:700;color:var(--gold-dark)}
 .service>i{align-self:center;margin-right:14px;color:var(--gold);font-size:14px}
-
-/* booking screens */
 .page-top{display:flex;align-items:center;gap:16px;padding:64px 20px 0}
 .page-title{font-family:var(--serif);font-size:26px;font-weight:700;margin:16px 24px 0}
 .page-sub{font-size:13px;color:var(--secondary);margin:8px 24px 0}
@@ -133,8 +114,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
 .summary .lbl{font-size:15px;color:var(--secondary)}
 .cta{margin:auto 24px 28px;height:52px}
 .format-row{display:flex;gap:12px;margin:16px 24px 0}
-
-/* coach */
 .coach-card{display:flex;align-items:center;gap:14px;margin:16px 24px 0;padding:16px;border-radius:16px;background:var(--card);border:1.5px solid var(--border);cursor:pointer}
 .coach-card.selected{border-color:var(--gold)}
 .coach-card img{width:64px;height:64px;border-radius:50%;object-fit:cover}
@@ -144,8 +123,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
 .coach-card .rating i{color:var(--gold);margin-right:4px}
 .radio{margin-left:auto;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:11px;flex-shrink:0}
 .coach-card.selected .radio{background:var(--deep);border-color:var(--deep)}
-
-/* chat */
 .chat-header{display:flex;align-items:center;gap:14px;padding:64px 20px 16px;background:var(--deep);color:#F5F2EA;flex-shrink:0}
 .chat-header .back-btn{background:rgba(255,255,255,.1);color:#fff}
 .chat-header img{height:26px}
@@ -167,8 +144,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
 .chat-input{display:flex;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--border)}
 .chat-input input{flex:1;height:46px;border-radius:23px;border:1px solid var(--border);background:var(--app);padding:0 20px;font-family:var(--sans);font-size:14px;outline:none}
 .chat-input button{width:46px;height:46px;border-radius:50%;border:none;background:var(--deep);color:var(--gold);font-size:15px;cursor:pointer;flex-shrink:0}
-
-/* success */
 #s-success{align-items:center;text-align:center;padding:100px 24px 28px;position:relative}
 .check-ring{width:102px;height:102px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(198,161,91,.08);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--gold);margin-bottom:28px}
 #s-success h1{font-family:var(--serif);font-size:21px}
@@ -186,8 +161,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
 </head>
 <body>
 <div id="app">
-
-  <!-- ВХОД -->
   <section class="screen dark active" id="s-login">
     <img class="login-logo" src="pc-logo-mark-gold.png" alt="Pine Creek">
     <div class="wordmark">PINE CREEK</div>
@@ -205,8 +178,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
     <button class="btn btn-outline" style="width:100%;height:56px" data-nav="s-home">Войти по коду из СМС</button>
     <div class="footer-link">Впервые в Pine Creek? <b>Записаться на пробный урок</b></div>
   </section>
-
-  <!-- ГЛАВНАЯ -->
   <section class="screen" id="s-home">
     <div class="hero">
       <div class="hero-bg" style="background-image:url('pc-course.png')"></div>
@@ -243,9 +214,12 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
       <div class="service-body"><h3>Тренировка с тренером</h3><p>Индивидуальные занятия с профессионалами PGA</p><div class="price">от 4 500 ₽/занятие</div></div>
       <i class="fa-solid fa-chevron-right"></i>
     </div>
+    <div class="service" data-nav="s-chat">
+      <img src="pc-course.png" alt="Ассистент">
+      <div class="service-body"><h3>Ассистент Pine Creek</h3><p>Бронирование и ответы на вопросы</p><div class="price">Онлайн 24/7</div></div>
+      <i class="fa-solid fa-chevron-right"></i>
+    </div>
   </section>
-
-  <!-- СИМУЛЯТОР -->
   <section class="screen" id="s-simulator">
     <div class="hero" style="height:232px">
       <div class="hero-bg" style="background-image:url('pc-simulator.png')"></div>
@@ -286,8 +260,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
     </div>
     <button class="btn btn-gold cta" data-nav="s-success">Забронировать</button>
   </section>
-
-  <!-- ТИ-ТАЙМ -->
   <section class="screen" id="s-teetime">
     <div class="page-top"><button class="back-btn" style="background:var(--card);border:1px solid var(--border)" data-back><i class="fa-solid fa-chevron-left"></i></button></div>
     <h1 class="page-title">Ти-тайм</h1>
@@ -325,20 +297,33 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
     </div>
     <button class="btn btn-gold cta" data-nav="s-success">Забронировать ти-тайм</button>
   </section>
-
-  <!-- ТРЕНЕР -->
   <section class="screen" id="s-coach">
     <div class="page-top"><button class="back-btn" style="background:var(--card);border:1px solid var(--border)" data-back><i class="fa-solid fa-chevron-left"></i></button></div>
     <h1 class="page-title">Тренировка с тренером</h1>
     <div class="page-sub">Индивидуально, в паре или группой</div>
     <div class="coach-card selected" data-single-coach>
       <img src="coach-1.png" alt="Дмитрий Соколов">
-      <div><h3>Дмитрий Соколов</h3><p>PGA Professional, стаж 15 лет</p><div class="rating"><i class="fa-solid fa-star"></i>4,9</div></div>
+      <div><h3>Дмитрий Соколов</h3><p>PGA Professional, стаж 15 лет</p><div class="rating"><i class="fa-solid fa-star"></i>4,9</div><div style="font-size:13px;font-weight:700;color:var(--gold-dark);margin-top:4px">4 500 ₽</div></div>
       <div class="radio"><i class="fa-solid fa-check"></i></div>
     </div>
     <div class="coach-card" data-single-coach>
       <img src="coach-2.png" alt="Мария Ветрова">
-      <div><h3>Мария Ветрова</h3><p>Чемпионка России 2019</p><div class="rating"><i class="fa-solid fa-star"></i>4,8</div></div>
+      <div><h3>Мария Ветрова</h3><p>Чемпионка России 2019</p><div class="rating"><i class="fa-solid fa-star"></i>4,8</div><div style="font-size:13px;font-weight:700;color:var(--gold-dark);margin-top:4px">4 500 ₽</div></div>
+      <div class="radio"></div>
+    </div>
+    <div class="coach-card" data-single-coach>
+      <img src="coach-1.png" alt="Константин Бажанов">
+      <div><h3>Константин Бажанов</h3><p>Мастер спорта, стаж 12 лет</p><div class="rating"><i class="fa-solid fa-star"></i>4,9</div><div style="font-size:13px;font-weight:700;color:var(--gold-dark);margin-top:4px">15 000 ₽</div></div>
+      <div class="radio"></div>
+    </div>
+    <div class="coach-card" data-single-coach>
+      <img src="coach-2.png" alt="Валерий Конев">
+      <div><h3>Валерий Конев</h3><p>PGA Professional, стаж 20 лет</p><div class="rating"><i class="fa-solid fa-star"></i>5,0</div><div style="font-size:13px;font-weight:700;color:var(--gold-dark);margin-top:4px">17 900 ₽</div></div>
+      <div class="radio"></div>
+    </div>
+    <div class="coach-card" data-single-coach>
+      <img src="coach-1.png" alt="Тайгер Вудс">
+      <div><h3>Тайгер Вудс</h3><p>Легенда гольфа, 15 major-титулов</p><div class="rating"><i class="fa-solid fa-star"></i>5,0</div><div style="font-size:13px;font-weight:700;color:var(--gold-dark);margin-top:4px">7 700 ₽</div></div>
       <div class="radio"></div>
     </div>
     <h4 class="section-label" style="margin-top:20px">Тип тренировки</h4>
@@ -360,13 +345,11 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
       <button class="chip slot selected">14:00</button><button class="chip slot">16:00</button>
     </div>
     <div class="summary">
-      <div><div class="lbl">Итого</div></div>
-      <div class="price-total">4 500 ₽</div>
+      <div><div class="lbl">Итого</div><small id="coach-price-hint">Дмитрий Соколов</small></div>
+      <div class="price-total" id="coach-price">4 500 ₽</div>
     </div>
     <button class="btn btn-gold cta" data-nav="s-success">Забронировать</button>
   </section>
-
-  <!-- ЧАТ -->
   <section class="screen" id="s-chat">
     <div class="chat-header">
       <button class="back-btn" data-back><i class="fa-solid fa-chevron-left"></i></button>
@@ -393,8 +376,6 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
       <button type="submit" aria-label="Отправить"><i class="fa-solid fa-paper-plane"></i></button>
     </form>
   </section>
-
-  <!-- ПОДТВЕРЖДЕНИЕ -->
   <section class="screen dark" id="s-success">
     <div class="check-ring"><i class="fa-solid fa-check"></i></div>
     <h1>Бронирование подтверждено</h1>
@@ -412,21 +393,13 @@ body{background:#111;font-family:var(--sans);color:var(--text);display:flex;just
     <button class="btn btn-outline">Добавить в календарь</button>
     <button class="btn btn-gold" data-nav="s-home">На главную</button>
   </section>
-
 </div>
 <script>
 const app=document.getElementById('app');
 const history=[];
-function show(id){
-  app.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  const el=document.getElementById(id);
-  el.classList.add('active'); el.scrollTop=0;
-}
-function nav(id){
-  const cur=app.querySelector('.screen.active');
-  if(cur) history.push(cur.id);
-  show(id);
-}
+const chatBody=document.getElementById('chat-body');
+function show(id){app.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);el.classList.add('active');el.scrollTop=0;}
+function nav(id){const cur=app.querySelector('.screen.active');if(cur)history.push(cur.id);show(id);}
 document.addEventListener('click',e=>{
   const n=e.target.closest('[data-nav]');
   if(n){nav(n.dataset.nav);return;}
@@ -435,32 +408,26 @@ document.addEventListener('click',e=>{
   const chip=e.target.closest('.chip');
   if(chip&&!chip.classList.contains('disabled')){
     const group=chip.closest('[data-single]');
-    if(group){
-      group.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
-      chip.classList.add('selected');
-      recalc();
-    }
+    if(group){group.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));chip.classList.add('selected');recalc();}
   }
 });
-// степперы
 document.addEventListener('click',e=>{
   const st=e.target.closest('.step-btn');
   if(!st)return;
   const val=st.parentElement.querySelector('.step-val');
   let n=parseInt(val.textContent)+parseInt(st.dataset.step);
-  n=Math.max(1,Math.min(8,n));
-  val.textContent=n;
-  recalc();
+  n=Math.max(1,Math.min(8,n));val.textContent=n;recalc();
 });
-// тоггл кара
 document.getElementById('cart-toggle').addEventListener('click',function(){this.classList.toggle('on');recalc();});
-// выбор тренера
+const coachPrices={'Дмитрий Соколов':4500,'Мария Ветрова':4500,'Константин Бажанов':15000,'Валерий Конев':17900,'Тайгер Вудс':7700};
 document.querySelectorAll('[data-single-coach]').forEach(c=>c.addEventListener('click',()=>{
   document.querySelectorAll('[data-single-coach]').forEach(x=>{x.classList.remove('selected');x.querySelector('.radio').innerHTML='';});
-  c.classList.add('selected');
-  c.querySelector('.radio').innerHTML='<i class="fa-solid fa-check"></i>';
+  c.classList.add('selected');c.querySelector('.radio').innerHTML='<i class="fa-solid fa-check"></i>';
+  const name=c.querySelector('h3').textContent;
+  const price=coachPrices[name]||4500;
+  document.getElementById('coach-price').textContent=fmt(price);
+  document.getElementById('coach-price-hint').textContent=name;
 }));
-// пересчёт цен
 function fmt(n){return n.toLocaleString('ru-RU')+' ₽';}
 function recalc(){
   const h=+document.querySelector('#sim-dur .selected').dataset.h;
@@ -473,241 +440,18 @@ function recalc(){
   document.getElementById('tee-price').textContent=fmt(players*per+(cart?1500:0));
   document.getElementById('tee-hint').textContent=holes+' лунок, '+players+' игрок'+(players>1?'а':'')+(cart?', гольф-кар':'');
 }
-// вход
 document.getElementById('login-form').addEventListener('submit',e=>{e.preventDefault();nav('s-home');});
-// чат
-const chatBody=document.getElementById('chat-body');
 function timeNow(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function addMsg(text){
-  const m=document.createElement('div');
-  m.className='msg user';
-  m.textContent=text;
+  const m=document.createElement('div');m.className='msg user';m.textContent=text;
   const t=document.createElement('small');t.textContent=timeNow();m.appendChild(t);
   chatBody.appendChild(m);chatBody.scrollTop=chatBody.scrollHeight;
   setTimeout(()=>{
-    const r=document.createElement('div');
-    r.className='msg ai';
-    r.textContent='Принято! Уточню детали и вернусь с вариантами. Если хотите оформить ти-тайм, симулятор или тренировку — просто напишите дату и время.';
+    const r=document.createElement('div');r.className='msg ai';r.textContent=getAIResponse(text);
     const tt=document.createElement('small');tt.textContent=timeNow();r.appendChild(tt);
     chatBody.appendChild(r);chatBody.scrollTop=chatBody.scrollHeight;
   },700);
 }
-document.getElementById('chat-form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const inp=document.getElementById('chat-text');
-  if(!inp.value.trim())return;
-  addMsg(inp.value.trim());inp.value='';
-});
-document.getElementById('suggest').addEventListener('click',()=>{
-  addMsg('Хочу забронировать ти-тайм');
-});
-chatBody.scrollTop=chatBody.scrollHeight;
- // Свайп-навигация
-let touchStartX = 0;
-let touchEndX = 0;
-const minSwipe = 50;
-
-document.addEventListener('touchstart', e => {
-  touchStartX = e.changedTouches[0].screenX;
-}, {passive: true});
-
-document.addEventListener('touchend', e => {
-  touchEndX = e.changedTouches[0].screenX;
-  handleSwipe();
-}, {passive: true});
-
-function handleSwipe() {
-  const diff = touchEndX - touchStartX;
-  const cur = app.querySelector('.screen.active');
-  if (!cur) return;
-  
-  // Свайп вправо (назад)
-  if (diff > minSwipe) {
-    const prev = history.pop() || 's-home';
-    if (cur.id !== 's-home' && cur.id !== 's-login') {
-      show(prev);
-    }
-  }
-  
-  // Свайп влево (в чат, если на главной)
-  if (diff < -minSwipe) {
-    if (cur.id === 's-home') {
-      nav('s-chat');
-    }
-  }
-}
-</script>
- const app=document.getElementById('app');
-const history=[];
-const chatBody=document.getElementById('chat-body');
-
-function show(id){
-  app.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  const el=document.getElementById(id);
-  el.classList.add('active'); el.scrollTop=0;
-}
-
-function nav(id){
-  const cur=app.querySelector('.screen.active');
-  if(cur) history.push(cur.id);
-  show(id);
-}
-
-// Навигация по кликам
-document.addEventListener('click',e=>{
-  const n=e.target.closest('[data-nav]');
-  if(n){nav(n.dataset.nav);return;}
-  const b=e.target.closest('[data-back]');
-  if(b){const prev=history.pop()||'s-home';show(prev);return;}
-  const chip=e.target.closest('.chip');
-  if(chip&&!chip.classList.contains('disabled')){
-    const group=chip.closest('[data-single]');
-    if(group){
-      group.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
-      chip.classList.add('selected');
-      recalc();
-    }
-  }
-});
-
-// Степперы
-document.addEventListener('click',e=>{
-  const st=e.target.closest('.step-btn');
-  if(!st)return;
-  const val=st.parentElement.querySelector('.step-val');
-  let n=parseInt(val.textContent)+parseInt(st.dataset.step);
-  n=Math.max(1,Math.min(8,n));
-  val.textContent=n;
-  recalc();
-});
-
-// Тоггл кара
-document.getElementById('cart-toggle').addEventListener('click',function(){
-  this.classList.toggle('on');recalc();
-});
-
-// Выбор тренера
-document.querySelectorAll('[data-single-coach]').forEach(c=>c.addEventListener('click',()=>{
-  document.querySelectorAll('[data-single-coach]').forEach(x=>{
-    x.classList.remove('selected');x.querySelector('.radio').innerHTML='';
-  });
-  c.classList.add('selected');
-  c.querySelector('.radio').innerHTML='<i class="fa-solid fa-check"></i>';
-}));
-
-// Пересчёт цен
-function fmt(n){return n.toLocaleString('ru-RU')+' ₽';}
-function recalc(){
-  const h=+document.querySelector('#sim-dur .selected').dataset.h;
-  document.getElementById('sim-price').textContent=fmt(h*3400);
-  document.getElementById('sim-hint').textContent=h+' час'+(h>1?'а':'')+', 3 400 ₽/час';
-  const holes=+document.querySelector('#tee-format .selected').dataset.holes;
-  const players=+document.querySelector('#tee-players .step-val').textContent;
-  const cart=document.getElementById('cart-toggle').classList.contains('on');
-  const per=holes===18?3250:2000;
-  document.getElementById('tee-price').textContent=fmt(players*per+(cart?1500:0));
-  document.getElementById('tee-hint').textContent=holes+' лунок, '+players+' игрок'+(players>1?'а':'')+(cart?', гольф-кар':'');
-}
-
-// Вход
-document.getElementById('login-form').addEventListener('submit',e=>{
-  e.preventDefault();nav('s-home');
-});
-
-// ЧАТ
-function timeNow(){
-  const d=new Date();
-  return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-}
-
-function addMsg(text){
-  const m=document.createElement('div');
-  m.className='msg user';
-  m.textContent=text;
-  const t=document.createElement('small');
-  t.textContent=timeNow();
-  m.appendChild(t);
-  chatBody.appendChild(m);
-  chatBody.scrollTop=chatBody.scrollHeight;
-  
-  setTimeout(()=>{
-    const r=document.createElement('div');
-    r.className='msg ai';
-    r.textContent=getAIResponse(text);
-    const tt=document.createElement('small');
-    tt.textContent=timeNow();
-    r.appendChild(tt);
-    chatBody.appendChild(r);
-    chatBody.scrollTop=chatBody.scrollHeight;
-  },700);
-}
-
 function getAIResponse(text){
   const t=text.toLowerCase();
-  if(t.includes('ти-тайм')||t.includes('поле')){
-    return 'На какую дату и время хотите забронировать ти-тайм? Доступны: завтра 07:40, 08:20, 09:20, 10:00. Стоимость от 3 250 ₽/игрок.';
-  }
-  if(t.includes('симулятор')){
-    return 'Гольф-симулятор: 3 400 ₽/час. Доступны слоты: 09:00, 11:00, 14:00, 16:00. Какое время удобно?';
-  }
-  if(t.includes('тренер')||t.includes('тренировк')){
-    return 'Тренеры: Дмитрий Соколов (PGA, 15 лет стажа) и Мария Ветрова (чемпионка России 2019). Стоимость 4 500 ₽/занятие. Когда удобно?';
-  }
-  if(t.includes('цен')||t.includes('стоимость')||t.includes('сколько')){
-    return 'Цены: ти-тайм от 3 250 ₽/игрок, симулятор 3 400 ₽/час, тренировка 4 500 ₽. Членство от 400 000 ₽/сезон.';
-  }
-  if(t.includes('час')||t.includes('работ')){
-    return 'Гольф-клуб работает ежедневно с 09:00 до 21:00. Ресторан — до 23:00.';
-  }
-  return 'Понял вас! Могу помочь с бронированием ти-тайма, симулятора или тренировки. Также отвечу на вопросы о клубе. Что вас интересует?';
-}
-
-// Обработчик формы чата
-document.getElementById('chat-form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const inp=document.getElementById('chat-text');
-  if(!inp.value.trim())return;
-  addMsg(inp.value.trim());
-  inp.value='';
-});
-
-// Кнопка предложения
-document.getElementById('suggest').addEventListener('click',()=>{
-  addMsg('Хочу забронировать ти-тайм');
-});
-
-// Свайп-навигация
-let touchStartX = 0;
-let touchEndX = 0;
-const minSwipe = 50;
-
-document.addEventListener('touchstart', e => {
-  touchStartX = e.changedTouches[0].screenX;
-}, {passive: true});
-
-document.addEventListener('touchend', e => {
-  touchEndX = e.changedTouches[0].screenX;
-  handleSwipe();
-}, {passive: true});
-
-function handleSwipe() {
-  const diff = touchEndX - touchStartX;
-  const cur = app.querySelector('.screen.active');
-  if (!cur) return;
-  
-  if (diff > minSwipe) {
-    const prev = history.pop() || 's-home';
-    if (cur.id !== 's-home' && cur.id !== 's-login') {
-      show(prev);
-    }
-  }
-  
-  if (diff < -minSwipe && cur.id === 's-home') {
-    nav('s-chat');
-  }
-}
-
-// Прокрутка чата вниз при загрузке
-chatBody.scrollTop=chatBody.scrollHeight;
-</body>
-</html>
+  if(t.includes('ти-тайм')||t.includes('поле'))return'На какую дату и время хотите забронировать ти-тайм? Доступны: завтра 07:40, 08:20, 09:20, 10:00. Стоимость от 3
