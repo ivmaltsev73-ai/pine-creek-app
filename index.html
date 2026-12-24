@@ -537,5 +537,177 @@ function handleSwipe() {
   }
 }
 </script>
+ const app=document.getElementById('app');
+const history=[];
+const chatBody=document.getElementById('chat-body');
+
+function show(id){
+  app.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id);
+  el.classList.add('active'); el.scrollTop=0;
+}
+
+function nav(id){
+  const cur=app.querySelector('.screen.active');
+  if(cur) history.push(cur.id);
+  show(id);
+}
+
+// Навигация по кликам
+document.addEventListener('click',e=>{
+  const n=e.target.closest('[data-nav]');
+  if(n){nav(n.dataset.nav);return;}
+  const b=e.target.closest('[data-back]');
+  if(b){const prev=history.pop()||'s-home';show(prev);return;}
+  const chip=e.target.closest('.chip');
+  if(chip&&!chip.classList.contains('disabled')){
+    const group=chip.closest('[data-single]');
+    if(group){
+      group.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      recalc();
+    }
+  }
+});
+
+// Степперы
+document.addEventListener('click',e=>{
+  const st=e.target.closest('.step-btn');
+  if(!st)return;
+  const val=st.parentElement.querySelector('.step-val');
+  let n=parseInt(val.textContent)+parseInt(st.dataset.step);
+  n=Math.max(1,Math.min(8,n));
+  val.textContent=n;
+  recalc();
+});
+
+// Тоггл кара
+document.getElementById('cart-toggle').addEventListener('click',function(){
+  this.classList.toggle('on');recalc();
+});
+
+// Выбор тренера
+document.querySelectorAll('[data-single-coach]').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('[data-single-coach]').forEach(x=>{
+    x.classList.remove('selected');x.querySelector('.radio').innerHTML='';
+  });
+  c.classList.add('selected');
+  c.querySelector('.radio').innerHTML='<i class="fa-solid fa-check"></i>';
+}));
+
+// Пересчёт цен
+function fmt(n){return n.toLocaleString('ru-RU')+' ₽';}
+function recalc(){
+  const h=+document.querySelector('#sim-dur .selected').dataset.h;
+  document.getElementById('sim-price').textContent=fmt(h*3400);
+  document.getElementById('sim-hint').textContent=h+' час'+(h>1?'а':'')+', 3 400 ₽/час';
+  const holes=+document.querySelector('#tee-format .selected').dataset.holes;
+  const players=+document.querySelector('#tee-players .step-val').textContent;
+  const cart=document.getElementById('cart-toggle').classList.contains('on');
+  const per=holes===18?3250:2000;
+  document.getElementById('tee-price').textContent=fmt(players*per+(cart?1500:0));
+  document.getElementById('tee-hint').textContent=holes+' лунок, '+players+' игрок'+(players>1?'а':'')+(cart?', гольф-кар':'');
+}
+
+// Вход
+document.getElementById('login-form').addEventListener('submit',e=>{
+  e.preventDefault();nav('s-home');
+});
+
+// ЧАТ
+function timeNow(){
+  const d=new Date();
+  return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+
+function addMsg(text){
+  const m=document.createElement('div');
+  m.className='msg user';
+  m.textContent=text;
+  const t=document.createElement('small');
+  t.textContent=timeNow();
+  m.appendChild(t);
+  chatBody.appendChild(m);
+  chatBody.scrollTop=chatBody.scrollHeight;
+  
+  setTimeout(()=>{
+    const r=document.createElement('div');
+    r.className='msg ai';
+    r.textContent=getAIResponse(text);
+    const tt=document.createElement('small');
+    tt.textContent=timeNow();
+    r.appendChild(tt);
+    chatBody.appendChild(r);
+    chatBody.scrollTop=chatBody.scrollHeight;
+  },700);
+}
+
+function getAIResponse(text){
+  const t=text.toLowerCase();
+  if(t.includes('ти-тайм')||t.includes('поле')){
+    return 'На какую дату и время хотите забронировать ти-тайм? Доступны: завтра 07:40, 08:20, 09:20, 10:00. Стоимость от 3 250 ₽/игрок.';
+  }
+  if(t.includes('симулятор')){
+    return 'Гольф-симулятор: 3 400 ₽/час. Доступны слоты: 09:00, 11:00, 14:00, 16:00. Какое время удобно?';
+  }
+  if(t.includes('тренер')||t.includes('тренировк')){
+    return 'Тренеры: Дмитрий Соколов (PGA, 15 лет стажа) и Мария Ветрова (чемпионка России 2019). Стоимость 4 500 ₽/занятие. Когда удобно?';
+  }
+  if(t.includes('цен')||t.includes('стоимость')||t.includes('сколько')){
+    return 'Цены: ти-тайм от 3 250 ₽/игрок, симулятор 3 400 ₽/час, тренировка 4 500 ₽. Членство от 400 000 ₽/сезон.';
+  }
+  if(t.includes('час')||t.includes('работ')){
+    return 'Гольф-клуб работает ежедневно с 09:00 до 21:00. Ресторан — до 23:00.';
+  }
+  return 'Понял вас! Могу помочь с бронированием ти-тайма, симулятора или тренировки. Также отвечу на вопросы о клубе. Что вас интересует?';
+}
+
+// Обработчик формы чата
+document.getElementById('chat-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const inp=document.getElementById('chat-text');
+  if(!inp.value.trim())return;
+  addMsg(inp.value.trim());
+  inp.value='';
+});
+
+// Кнопка предложения
+document.getElementById('suggest').addEventListener('click',()=>{
+  addMsg('Хочу забронировать ти-тайм');
+});
+
+// Свайп-навигация
+let touchStartX = 0;
+let touchEndX = 0;
+const minSwipe = 50;
+
+document.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+}, {passive: true});
+
+document.addEventListener('touchend', e => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+}, {passive: true});
+
+function handleSwipe() {
+  const diff = touchEndX - touchStartX;
+  const cur = app.querySelector('.screen.active');
+  if (!cur) return;
+  
+  if (diff > minSwipe) {
+    const prev = history.pop() || 's-home';
+    if (cur.id !== 's-home' && cur.id !== 's-login') {
+      show(prev);
+    }
+  }
+  
+  if (diff < -minSwipe && cur.id === 's-home') {
+    nav('s-chat');
+  }
+}
+
+// Прокрутка чата вниз при загрузке
+chatBody.scrollTop=chatBody.scrollHeight;
 </body>
 </html>
