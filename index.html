@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pine Creek">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1E3230">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pine Creek">
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUGluZSBDcmVlayBSZXNvcnQiLCJzaG9ydF9uYW1lIjoiUGluZSBDcmVlayIsInN0YXJ0X3VybCI6Ii4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZGJkMGJjIiwidGhlbWVfY29sb3IiOiIjMUUzMjMwIn0=">
+<title>Pine Creek Resort</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--primary:#1E3230;--accent:#84621b;--bg:#dbd0bc;--card:#f5f1ea;--text:#1E3230;--text2:#5a6b69;--text3:#8a9a98;--border:#c8bdb0;--danger:#c0392b;--success:#27ae60;--warning:#f39c12}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column}
+.screen{flex:1;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
+.screen.active{display:flex}
+/* LOGIN */
+.login-screen{justify-content:center;align-items:center;text-align:center;padding:24px}
+.login-screen .logo{width:80px;height:80px;margin-bottom:20px;border:3px solid var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary)}
+.login-screen .logo svg{width:40px;height:40px}
+.login-screen h1{font-size:22px;font-weight:600;color:var(--primary);margin-bottom:4px}
+.login-screen p{color:var(--text2);font-size:13px;margin-bottom:28px}
+.input-wrap{margin-bottom:14px;width:100%;max-width:320px;text-align:left}
+.input-wrap label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-weight:500}
+.input-wrap input,.input-wrap select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:15px;outline:none}
+.input-wrap input:focus{border-color:var(--accent)}
+.btn{width:100%;max-width:320px;padding:14px;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--primary);color:var(--primary)}
+/* HEADER */
+.header{background:var(--primary);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.header h1{font-size:16px;font-weight:600}
+.header .user{font-size:12px;opacity:.8}
+/* NAV */
+.nav{display:flex;background:var(--primary);padding:4px 0;position:sticky;bottom:0;z-index:10}
+.nav-btn{flex:1;padding:8px 4px;border:none;background:transparent;color:rgba(255,255,255,.5);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nav-btn svg{width:22px;height:22px}
+.nav-btn.active{color:#fff}
+.nav-btn.active svg{stroke:#fff}
+/* CARDS */
+.card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(30,50,48,.06)}
+.card-title{font-size:15px;font-weight:600;margin-bottom:10px;color:var(--primary)}
+.stat-row{display:flex;gap:12px;margin-bottom:16px}
+.stat{flex:1;background:var(--card);border-radius:10px;padding:14px;text-align:center}
+.stat-num{font-size:24px;font-weight:700;color:var(--primary)}
+.stat-label{font-size:11px;color:var(--text2);margin-top:4px}
+/* BOOKING ITEM */
+.book-item{background:var(--card);border-radius:10px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start}
+.book-item .info h4{font-size:14px;font-weight:600;color:var(--primary);margin-bottom:3px}
+.book-item .info p{font-size:12px;color:var(--text2)}
+.badge{font-size:11px;padding:4px 10px;border-radius:6px;font-weight:500}
+.badge-pending{background:#fef3cd;color:var(--warning)}
+.badge-confirmed{background:#d4edda;color:var(--success)}
+.badge-cancelled{background:#f8d7da;color:var(--danger)}
+/* FORM */
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-weight:500}
+.form-group input,.form-group select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:15px;outline:none}
+/* CHAT */
+.chat-wrap{flex:1;display:flex;flex-direction:column;background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.chat-messages{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.45}
+.msg-bot{align-self:flex-start;background:#e8e3da;color:var(--text);border-bottom-left-radius:4px}
+.msg-user{align-self:flex-end;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
+.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
+.chat-input input{flex:1;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:14px;outline:none}
+.chat-input button{padding:10px 16px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:13px;font-weight:600}
+.quick-tags{display:flex;flex-wrap:wrap;gap:6px}
+.quick-tag{padding:6px 12px;border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--text2);font-size:12px;cursor:pointer}
+/* REQUESTS */
+.req-item{background:var(--card);border-radius:10px;padding:14px;margin-bottom:10px}
+.req-item .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.req-item .head h4{font-size:14px;font-weight:600}
+.req-item .head span{font-size:11px;color:var(--text3)}
+.req-item p{font-size:12px;color:var(--text2);margin-bottom:10px}
+.req-actions{display:flex;gap:8px}
+.req-actions button{flex:1;padding:10px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+.req-ok{background:var(--success);color:#fff}
+.req-no{background:var(--danger);color:#fff}
+/* TABLE */
+.table-wrap{background:var(--card);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:#e8e3da;font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase}
+/* PROFILE */
+.profile-card{text-align:center;padding:24px 16px}
+.profile-card .avatar{width:72px;height:72px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;margin:0 auto 12px}
+.profile-card h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.profile-card p{font-size:13px;color:var(--text2);margin-bottom:3px}
+/* EMPTY */
+.empty{text-align:center;padding:40px 20px;color:var(--text3)}
+.empty svg{width:48px;height:48px;margin-bottom:12px;opacity:.4}
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;z-index:100;animation:fadeUp .3s}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:14px;border-bottom:1.5px solid var(--border);padding-bottom:2px}
+.tab-btn{padding:8px 14px;border:none;background:transparent;color:var(--text3);font-size:13px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--accent);font-weight:600}
+</style>
+<base target="_blank">
+</head>
+<body>
+<div id="app">
+
+<!-- LOGIN -->
+<div id="loginScreen" class="screen login-screen active">
+  <div class="logo">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2"><circle cx="24" cy="24" r="18"/><path d="M24 6v8m0 8v20M16 14l8-4 8 4"/><circle cx="24" cy="24" r="3" fill="#fff" stroke="none"/></svg>
+  </div>
+  <h1>Pine Creek Resort</h1>
+  <p>ИИ-ассистент гольф-клуба</p>
+  <div class="input-wrap">
+    <label>Логин</label>
+    <input type="text" id="loginInput" value="client1" placeholder="ivan.petrov">
+  </div>
+  <div class="input-wrap">
+    <label>Пароль</label>
+    <input type="password" id="passInput" value="123456" placeholder="••••••">
+  </div>
+  <div class="input-wrap">
+    <label>Роль</label>
+    <select id="roleSelect">
+      <option value="client">Клиент</option>
+      <option value="manager">Менеджер</option>
+    </select>
+  </div>
+  <button class="btn btn-primary" onclick="doLogin()">Войти</button>
+  <p style="font-size:11px;color:var(--text3);margin-top:16px">Демо: client1 / 123456</p>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="screen">
+  <div class="header">
+    <h1>Pine Creek Resort</h1>
+    <span class="user" id="userLabel">Клиент</span>
+  </div>
+  <div id="mainContent" style="flex:1;overflow-y:auto;padding:16px">
+    <!-- Content injected by JS -->
+  </div>
+  <div class="nav" id="bottomNav">
+    <!-- Nav injected by JS -->
+  </div>
+</div>
+
+</div>
+
+<script>
+let role='client',user='client1',tab='all',bookTab='restaurant',section='dashboard';
+const trainers=['Алексей Смирнов','Мария Козлова','Дмитрий Иванов'];
+let bookings=[
+  {id:1,client:'Иван Петров',type:'restaurant',date:'2026-12-25',time:'19:00',guests:4,status:'confirmed',comment:'День рождения'},
+  {id:2,client:'Иван Петров',type:'simulator',date:'2026-12-26',time:'14:00',guests:2,status:'confirmed',comment:''},
+  {id:3,client:'Анна Сидорова',type:'training',date:'2026-12-24',time:'10:00',guests:1,status:'pending',trainer:'Алексей Смирнов',comment:'Первое занятие'},
+  {id:4,client:'Павел Кузнецов',type:'restaurant',date:'2026-12-24',time:'20:00',guests:6,status:'confirmed',comment:'Бизнес-ужин'},
+  {id:5,client:'Елена Волкова',type:'simulator',date:'2026-12-27',time:'16:00',guests:1,status:'pending',comment:''},
+  {id:6,client:'Сергей Морозов',type:'training',date:'2026-12-25',time:'11:00',guests:1,status:'confirmed',trainer:'Мария Козлова',comment:''}
+];
+let requests=[
+  {id:1,client:'Анна Сидорова',type:'training',text:'Хочу записаться на тренировку с тренером, подходящие дни — среда и пятница утром.',date:'24.12 09:15',status:'pending'},
+  {id:2,client:'Павел Кузнецов',type:'restaurant',text:'Нужно забронировать стол на 10 человек на корпоратив 28 декабря.',date:'24.12 08:42',status:'pending'},
+  {id:3,client:'Елена Волкова',type:'event',text:'Интересует организация детского мастер-класса по гольфу на 15 января.',date:'23.12 18:30',status:'pending'},
+  {id:4,client:'Сергей Морозов',type:'simulator',text:'Хочу арендовать симулятор на 3 часа 30 декабря.',date:'23.12 16:00',status:'confirmed'},
+  {id:5,client:'Иван Петров',type:'restaurant',text:'Можно ли изменить время брони с 19:00 на 20:00?',date:'23.12 14:20',status:'pending'}
+];
+const chatHist={client:[],mgr:[]};
+
+function doLogin(){
+  user=document.getElementById('loginInput').value;
+  role=document.getElementById('roleSelect').value;
+  document.getElementById('loginScreen').classList.remove('active');
+  document.getElementById('mainApp').classList.add('active');
+  document.getElementById('userLabel').textContent=role==='manager'?'Менеджер':'Иван Петров';
+  renderNav();
+  showSection('dashboard');
+}
+
+function renderNav(){
+  const nav=document.getElementById('bottomNav');
+  if(role==='client'){
+    nav.innerHTML=`<button class="nav-btn active" onclick="showSection('dashboard')" data-sec="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Мои брони</button>
+    <button class="nav-btn" onclick="showSection('book')" data-sec="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Бронь</button>
+    <button class="nav-btn" onclick="showSection('chat')" data-sec="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>ИИ-чат</button>
+    <button class="nav-btn" onclick="showSection('profile')" data-sec="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Профиль</button>`;
+  }else{
+    nav.innerHTML=`<button class="nav-btn active" onclick="showSection('dashboard')" data-sec="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Дашборд</button>
+    <button class="nav-btn" onclick="showSection('requests')" data-sec="requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Заявки</button>
+    <button class="nav-btn" onclick="showSection('bookings')" data-sec="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Брони</button>
+    <button class="nav-btn" onclick="showSection('chat')" data-sec="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>ИИ-чат</button>`;
+  }
+}
+
+function showSection(sec){
+  section=sec;
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.sec===sec));
+  const c=document.getElementById('mainContent');
+  if(role==='client') renderClient(c,sec);
+  else renderManager(c,sec);
+}
+
+function renderClient(c,sec){
+  if(sec==='dashboard'){
+    const my=bookings.filter(b=>b.client==='Иван Петров');
+    c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Мои бронирования</h2>`+(my.length?my.map(b=>`<div class="book-item"><div class="info"><h4>${tLabel(b.type)}${b.trainer?' — '+b.trainer:''}</h4><p>${fmtDate(b.date)} в ${b.time} · ${b.guests} ${b.type==='training'?'час':'гост'+(b.guests===1?'ь':'ей')}</p>${b.comment?'<p style="margin-top:3px;font-style:italic">'+b.comment+'</p>':''}</div><span class="badge badge-${b.status}">${sLabel(b.status)}</span></div>`).join(''):`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><p>У вас пока нет бронирований</p></div>`);
+  }else if(sec==='book'){
+    c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Новое бронирование</h2>
+    <div class="tabs"><button class="tab-btn ${bookTab==='restaurant'?'active':''}" onclick="setBookTab('restaurant')">Ресторан</button><button class="tab-btn ${bookTab==='simulator'?'active':''}" onclick="setBookTab('simulator')">Симулятор</button><button class="tab-btn ${bookTab==='training'?'active':''}" onclick="setBookTab('training')">Тренировка</button></div>
+    <div class="form-group"><label>Дата</label><input type="date" id="bDate" value="${new Date().toISOString().split('T')[0]}"></div>
+    <div class="form-group"><label>Время</label><input type="time" id="bTime" value="10:00"></div>
+    <div class="form-group"><label>${bookTab==='training'?'Часов':'Гостей'}</label><input type="number" id="bGuests" value="${bookTab==='training'?1:2}" min="1" max="20"></div>
+    ${bookTab==='training'?`<div class="form-group"><label>Тренер</label><select id="bTrainer"><option>Алексей Смирнов — 5 000 ₽/час</option><option>Мария Козлова — 4 500 ₽/час</option><option>Дмитрий Иванов — 6 000 ₽/час</option></select></div>`:''}
+    <div class="form-group"><label>Комментарий</label><input type="text" id="bComment" placeholder="Особые пожелания..."></div>
+    <button class="btn btn-primary" onclick="submitBook()">Забронировать</button>`;
+  }else if(sec==='chat'){
+    c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:12px;color:var(--primary)">ИИ-ассистент</h2>
+    <div class="chat-wrap"><div class="chat-messages" id="chatMsgClient"></div><div class="chat-input"><input type="text" id="chatInClient" placeholder="Напишите..." onkeydown="if(event.key==='Enter')sendChat('client')"><button onclick="sendChat('client')">→</button></div></div>
+    <div class="quick-tags"><button class="quick-tag" onclick="quickChat('client','Сколько стоит членство?')">Членство</button><button class="quick-tag" onclick="quickChat('client','Часы работы?')">Часы</button><button class="quick-tag" onclick="quickChat('client','Про симуляторы')">Симуляторы</button><button class="quick-tag" onclick="quickChat('client','Забронируй ресторан на завтра 19:00')">Бронь ресторана</button></div>`;
+    renderChatMsgs('client');
+  }else if(sec==='profile'){
+    c.innerHTML=`<div class="profile-card card"><div class="avatar">ИП</div><h3>Иван Петров</h3><p>Индивидуальное членство</p><p>+7 (900) 123-45-67</p><p>Гандикап: 18.2</p></div>
+    <h3 style="font-size:15px;font-weight:600;margin:16px 0 10px;color:var(--primary)">История</h3>
+    <div class="table-wrap"><table><tr><th>Дата</th><th>Услуга</th><th>Сумма</th></tr><tr><td>20.12.2026</td><td>Игра на поле</td><td>4 500 ₽</td></tr><tr><td>15.12.2026</td><td>Тренировка</td><td>5 000 ₽</td></tr><tr><td>10.12.2026</td><td>Симулятор</td><td>3 000 ₽</td></tr></table></div>`;
+  }
+}
+
+function renderManager(c,sec){
+  if(sec==='dashboard'){
+    const pending=requests.filter(r=>r.status==='pending');
+    c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Дашборд</h2>
+    <div class="stat-row"><div class="stat"><div class="stat-num">${pending.length}</div><div class="stat-label">новых заявок</div></div><div class="stat"><div class="stat-num">24</div><div class="stat-label">броней сегодня</div></div><div class="stat"><div class="stat-num">186K</div><div class="stat-label">выручка</div></div></div>
+    <h3 style="font-size:15px;font-weight:600;margin:16px 0 10px;color:var(--primary)">Последние заявки</h3>
+    ${pending.slice(0,3).map(r=>`<div class="req-item"><div class="head"><h4>${r.client}</h4><span>${r.date}</span></div><p>${r.text}</p><span class="badge badge-pending">${tLabel(r.type)}</span></div>`).join('')}`;
+  }else if(sec==='requests'){
+    c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Заявки клиентов</h2>
+    ${requests.map(r=>`<div class="req-item"><div class="head"><h4>${r.client}</h4><span>${r.date}</span></div><p>${r.text}</p><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge badge-${r.status==='pending'?'pending':'confirmed'}">${tLabel(r.type)}</span>${r.status==='pending'?`<div class="req-actions"><button class="req-ok" onclick="confReq(${r.id})">Подтвердить</button><button class="req-no" onclick="rejReq(${r.id})">Отклонить</button></div>`:`<span class="badge badge-confirmed">Подтверждено</span>`}</div></div>`).join('')}`;
+  }else if(sec==='bookings'){
+    const f=tab==='all'?bookings:bookings.filter(b=>b.type===tab);
+    c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:16px;color:var(--primary)">Все бронирования</h2>
+    <div class="tabs"><button class="tab-btn ${tab==='all'?'active':''}" onclick="setTab('all')">Все</button><button class="tab-btn ${tab==='restaurant'?'active':''}" onclick="setTab('restaurant')">Ресторан</button><button class="tab-btn ${tab==='simulator'?'active':''}" onclick="setTab('simulator')">Симулятор</button><button class="tab-btn ${tab==='training'?'active':''}" onclick="setTab('training')">Тренировки</button></div>
+    <div class="table-wrap"><table><tr><th>Клиент</th><th>Услуга</th><th>Дата</th><th>Статус</th></tr>${f.map(b=>`<tr><td>${b.client}</td><td>${tLabel(b.type)}${b.trainer?' — '+b.trainer:''}</td><td>${fmtDate(b.date)} ${b.time}</td><td><span class="badge badge-${b.status}">${sLabel(b.status)}</span></td></tr>`).join('')}</table></div>`;
+  }else if(sec==='chat'){
+    c.innerHTML=`<h2 style="font-size:18px;font-weight:600;margin-bottom:12px;color:var(--primary)">ИИ-помощник</h2>
+    <div class="chat-wrap"><div class="chat-messages" id="chatMsgMgr"></div><div class="chat-input"><input type="text" id="chatInMgr" placeholder="Напишите..." onkeydown="if(event.key==='Enter')sendChat('mgr')"><button onclick="sendChat('mgr')">→</button></div></div>
+    <div class="quick-tags"><button class="quick-tag" onclick="quickChat('mgr','Заявки сегодня?')">Заявки</button><button class="quick-tag" onclick="quickChat('mgr','Загрузка на выходные?')">Загрузка</button><button class="quick-tag" onclick="quickChat('mgr','Отчёт по выручке')">Выручка</button><button class="quick-tag" onclick="quickChat('mgr','Свободные тренеры?')">Тренеры</button></div>`;
+    renderChatMsgs('mgr');
+  }
+}
+
+function setBookTab(t){bookTab=t;showSection('book');}
+function setTab(t){tab=t;showSection('bookings');}
+
+function submitBook(){
+  const d=document.getElementById('bDate').value,tm=document.getElementById('bTime').value,g=parseInt(document.getElementById('bGuests').value),cm=document.getElementById('bComment')?document.getElementById('bComment').value:'';
+  const tr=bookTab==='training'?(document.getElementById('bTrainer').value.split(' — ')[0]):null;
+  bookings.push({id:Date.now(),client:'Иван Петров',type:bookTab,date:d,time:tm,guests:g,status:'pending',comment:cm,trainer:tr});
+  requests.unshift({id:Date.now()+1,client:'Иван Петров',type:bookTab,text:`Новое бронирование: ${tLabel(bookTab)} на ${fmtDate(d)} ${tm}`,date:new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+' '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),status:'pending'});
+  toast('Бронирование создано! Ожидайте подтверждения.');showSection('dashboard');
+}
+function confReq(id){const r=requests.find(x=>x.id===id);if(r){r.status='confirmed';toast('Заявка подтверждена');showSection('requests');}}
+function rejReq(id){const r=requests.find(x=>x.id===id);if(r){r.status='cancelled';toast('Заявка отклонена');showSection('requests');}}
+
+function sendChat(r){
+  const inp=document.getElementById('chatIn'+(r==='client'?'Client':'Mgr')),txt=inp.value.trim();if(!txt)return;
+  chatHist[r].push({s:'user',t:txt});inp.value='';renderChatMsgs(r);
+  setTimeout(()=>{chatHist[r].push({s:'bot',t:genReply(r,txt)});renderChatMsgs(r);},500);
+}
+function quickChat(r,txt){chatHist[r].push({s:'user',t:txt});renderChatMsgs(r);setTimeout(()=>{chatHist[r].push({s:'bot',t:genReply(r,txt)});renderChatMsgs(r);},500);}
+function renderChatMsgs(r){
+  const el=document.getElementById('chatMsg'+(r==='client'?'Client':'Mgr'));if(!el)return;
+  el.innerHTML=chatHist[r].map(m=>`<div class="msg msg-${m.s}">${esc(m.t)}</div>`).join('');el.scrollTop=el.scrollHeight;
+}
+function genReply(r,t){
+  t=t.toLowerCase();
+  if(r==='client'){
+    if(t.includes('членств'))return'Индивидуальное членство — 400 000 ₽/сезон. Семейное — 635 000 ₽. Хотите оформить?';
+    if(t.includes('час')&&t.includes('работ'))return'Ежедневно с 09:00 до 21:00. Запись: +7 (343) 287-40-04.';
+    if(t.includes('симулятор'))return'2 симулятора TrackMan. 3 000 ₽/час будни, 4 000 ₽/час выходные.';
+    if(t.includes('ресторан')&&(t.includes('брон')||t.includes('заброн'))){const d=new Date();d.setDate(d.getDate()+1);bookings.push({id:Date.now(),client:'Иван Петров',type:'restaurant',date:d.toISOString().split('T')[0],time:'19:00',guests:2,status:'pending',comment:'Через чат'});requests.unshift({id:Date.now()+1,client:'Иван Петров',type:'restaurant',text:'Бронь ресторана через чат',date:new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+' '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),status:'pending'});return'Заявка на ресторан создана! Менеджер подтвердит.';}
+    if(t.includes('тренер')||t.includes('тренировк'))return'Тренеры: Алексей Смирнов (5 000 ₽/ч), Мария Козлова (4 500 ₽/ч), Дмитрий Иванов (6 000 ₽/ч).';
+    return'Понял! Передам менеджеру. Что-то ещё?';
+  }else{
+    if(t.includes('заявк')&&t.includes('сегодн'))return`Сегодня ${requests.filter(x=>x.status==='pending').length} заявок на рассмотрении.`;
+    if(t.includes('загрузк')&&t.includes('выходн'))return'Выходные: 95% суббота, 90% воскресенье. Осталось 3 слота на симуляторы.';
+    if(t.includes('отчёт')||t.includes('выручк'))return'Декабрь: 4 280 000 ₽ (+8%), 156 броней, средний чек 7 800 ₽.';
+    if(t.includes('тренер')&&t.includes('свободн'))return'Завтра свободны: Алексей Смирнов (10:00–14:00), Мария Козлова (весь день).';
+    return'Готов помочь. Задайте конкретный вопрос.';
+  }
+}
+function tLabel(x){return{restaurant:'Ресторан',simulator:'Симулятор',training:'Тренировка',event:'Мероприятие'}[x]||x;}
+function sLabel(x){return{pending:'На рассмотрении',confirmed:'Подтверждено',cancelled:'Отменено'}[x]||x;}
+function fmtDate(d){const[a,b,c]=d.split('-');return`${c}.${b}.${a}`;}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2500);}
+</script>
+<script>
+if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').then(function(r){console.log('SW registered',r.scope)}).catch(function(e){console.log('SW failed',e)})}
+</script>
+</body>
+</html>
